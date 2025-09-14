@@ -1,16 +1,15 @@
 package sv;
 
-//StudentDAO.java
-//Tương tác với bảng sinhvien trong CSDL qlsv
+
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class StudentDAO {
- // Khai báo kết nối (URL được quản lý trong DBConnection)
+
  public StudentDAO() throws Exception {
-     // bắt driver cho chắc (nếu thiếu jar sẽ ném ClassNotFoundException)
+   
      try {
          Class.forName("com.mysql.cj.jdbc.Driver");
      } catch (ClassNotFoundException e) {
@@ -19,7 +18,7 @@ public class StudentDAO {
      }
  }
 
- // thêm 1 SV (giả sử đã validate trước khi gọi)
+
  public boolean insert(Student sv) {
      String sql = "INSERT INTO sinhvien(maSV, hoTen, ngaySinh, nganhDaoTao, diemTB, lopSH) VALUES(?,?,?,?,?,?)";
      try (Connection c = DBConnection.getConnection();
@@ -51,7 +50,7 @@ public class StudentDAO {
      }
  }
 
- // cập nhật: sửa họ tên, điểm, lớp
+ // cập nhật
  public boolean update(Student sv) {
      String sql = "UPDATE sinhvien SET hoTen=?, diemTB=?, lopSH=? WHERE maSV=?";
      try (Connection c = DBConnection.getConnection();
@@ -145,7 +144,7 @@ public class StudentDAO {
      return list;
  }
 
- // chèn 10 mẫu (dùng khi DB trống)
+
  public void insertSampleData() {
      List<Student> sample = List.of(
          new Student("4551050001", "Nguyen Van A", LocalDate.parse("2002-05-12"), "CNTT", 8.0, "D17CNTT1"),
@@ -163,7 +162,7 @@ public class StudentDAO {
      System.out.println("Đã chèn dữ liệu mẫu (10 sinh viên).");
  }
 
- // chuyển ResultSet -> Student
+
  private Student mapRow(ResultSet rs) throws SQLException {
      String ma = rs.getString("maSV");
      String ten = rs.getString("hoTen");

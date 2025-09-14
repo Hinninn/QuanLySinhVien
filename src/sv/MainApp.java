@@ -1,7 +1,6 @@
 package sv;
 
-//MainApp.java
-//Chạy chương trình: menu console thân thiện, validate trước khi gọi DAO
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
@@ -11,8 +10,7 @@ public class MainApp {
      Scanner sc = new Scanner(System.in);
      StudentDAO dao = new StudentDAO();
 
-     // Nếu muốn chèn mẫu tự động (chỉ chạy khi DB trống), bỏ comment dòng dưới:
-     // dao.insertSampleData();
+
 
      while (true) {
          System.out.println("\n===== QUẢN LÝ SINH VIÊN =====");
